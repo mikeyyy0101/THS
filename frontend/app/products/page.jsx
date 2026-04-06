@@ -38,6 +38,19 @@ export default function ProductsPage() {
     fetchProducts();
   }, [API_BASE]);
 
+  const getImageSrc = (url) => {
+  if (!url || typeof url !== "string") return "/placeholder.png";
+
+  // absolute URL (http, https, //)
+  if (/^(https?:)?\/\//i.test(url)) return url;
+
+  // already starts with /
+  if (url.startsWith("/")) return url;
+
+  // fallback: local file
+  return `/${url}`;
+};
+
   const filteredProducts = products.filter((product) =>
     filter === "All" ? true : product.category.toLowerCase() === filter.toLowerCase()
   );
@@ -131,7 +144,7 @@ export default function ProductsPage() {
                   {/* Image */}
                   <div className="relative w-full h-56 mb-4">
                     <Image
-                      src={product.imageUrl.startsWith("http") ? product.imageUrl : `/${product.imageUrl}`}
+                      src={getImageSrc(product.imageUrl)}
                       alt={product.title}
                       fill
                       className="object-cover rounded-xl shadow-sm"

@@ -7,6 +7,8 @@ import cartRoutes from "./routes/cartRoutes.js";
 import paymentRoute from "./routes/payment.js";
 import orderRoutes from "./routes/order.js";
 import contactRoutes from "./routes/contact.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+
 
 dotenv.config();
 
@@ -51,7 +53,8 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/payment", paymentRoute);
 app.use("/api/orders", orderRoutes);
 app.use("/api/contact", contactRoutes);
-
+app.use("/api/upload", uploadRoutes);
+console.log(process.env.CLOUDINARY_CLOUD_NAME);
 app.get("/", (req, res) => {
   res.send("API is running...");
 });
