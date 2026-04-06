@@ -145,23 +145,37 @@ export default function CartItemCard({ product, item, priceToShow, setCart, curr
           </div>
 
           {/* Quantity */}
-          <div className="flex items-center border rounded-lg overflow-hidden bg-gray-50 shadow-sm">
-            <button
-              onClick={decrement}
-              disabled={isUpdating || quantity <= 1}
-              className={`px-4 py-2 ${isUpdating || quantity <= 1 ? "bg-gray-100 text-gray-400 cursor-not-allowed" : "bg-black hover:bg-gray-300"}`}
-            >
-              -
-            </button>
-            <span className="px-5 font-medium text-black">{quantity}</span>
-            <button
-              onClick={increment}
-              disabled={isUpdating}
-              className={`px-4 py-2 ${isUpdating ? "bg-black text-gray-400 cursor-not-allowed" : "bg-black hover:bg-gray-300"}`}
-            >
-              +
-            </button>
-          </div>
+<div className="flex items-center justify-center sm:justify-start mt-3">
+  <div className="flex items-center border rounded-lg overflow-hidden bg-gray-50 shadow-sm">
+    
+    <button
+      onClick={decrement}
+      disabled={isUpdating || quantity <= 1}
+      className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-base font-bold
+      ${isUpdating || quantity <= 1 
+        ? "bg-gray-100 text-gray-400 cursor-not-allowed" 
+        : "bg-black text-white hover:bg-gray-800"}`}
+    >
+      -
+    </button>
+
+    <span className="w-10 sm:w-12 text-center text-sm sm:text-base font-medium text-black">
+      {quantity}
+    </span>
+
+    <button
+      onClick={increment}
+      disabled={isUpdating}
+      className={`w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-base font-bold
+      ${isUpdating 
+        ? "bg-black text-gray-400 cursor-not-allowed" 
+        : "bg-black text-white hover:bg-gray-800"}`}
+    >
+      +
+    </button>
+
+  </div>
+</div>
         </div>
       </div>
     </li>
